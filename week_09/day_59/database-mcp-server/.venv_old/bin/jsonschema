@@ -1,0 +1,6 @@
+#!/Users/ramesha/Desktop/AI-ENGINEER-/week_09/week_09/day_59/database-mcp-server/.venv/bin/python
+import sys
+from jsonschema.cli import main
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(main())
