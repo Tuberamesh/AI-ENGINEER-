@@ -1,0 +1,117 @@
+# WEEK 09 — Model Context Protocol (MCP)
+## DAY 58 — MCP Architecture & Components
+
+### 🎯 Objective
+Understand MCP Host, Client, Server, communication flow, and the difference between Tools, Resources and Prompts.
+
+### 1. MCP Host
+The Host is the AI application where the user interacts with the model.
+
+**Responsibilities:**
+- Manage AI conversations.
+- Manage MCP client connections.
+- Provide available capabilities to the AI.
+- Coordinate AI and MCP integrations.
+
+### 2. MCP Client
+The Client is the communication component inside the Host.
+
+**Responsibilities:**
+- Connect to MCP servers.
+- Initialize MCP communication.
+- Discover tools, resources and prompts.
+- Send requests and receive responses.
+
+A Host can manage multiple MCP clients, typically one for each server connection.
+
+### 3. MCP Server
+An MCP Server exposes capabilities that AI applications can access.
+
+It can:
+- Expose tools, resources and prompts.
+- Handle incoming MCP requests.
+- Execute functions.
+- Access databases, files and APIs.
+- Return results to the client.
+
+### 4. MCP Architecture
+
+    ┌─────────────────────────────────┐
+    │          MCP HOST               │
+    │         AI Application          │
+    └────────────────┬────────────────┘
+                     │
+    ┌────────────────▼────────────────┐
+    │          MCP CLIENT             │
+    │   Discovery & Communication     │
+    └────────────────┬────────────────┘
+                     │
+                MCP PROTOCOL
+                     │
+    ┌────────────────▼────────────────┐
+    │          MCP SERVER             │
+    └──────────┬─────────┬─────────────┘
+               │         │
+          ┌────▼───┐ ┌───▼──────┐ ┌─────────┐
+          │ Tools  │ │Resources │ │ Prompts │
+          └────────┘ └──────────┘ └─────────┘
+               │
+        ┌──────▼────────┐
+        │ External Data │
+        │ DB / API /Files│
+        └───────────────┘
+
+### 5. MCP Server Capabilities
+
+| Capability | Purpose | Example |
+|---|---|---|
+| Tools | Execute actions | Query sales database |
+| Resources | Provide information/context | Database schema |
+| Prompts | Reusable templates | Sales analysis prompt |
+
+### 6. Tools vs Resources vs Prompts
+
+- **Tools:** Actions the AI can invoke.
+- **Resources:** Information that can be retrieved and used as context.
+- **Prompts:** Reusable templates that guide AI interactions.
+
+**Memory trick:**
+- Tools = DO
+- Resources = READ
+- Prompts = GUIDE
+
+### 7. MCP Communication Flow
+
+1. Client connects to MCP Server.
+2. Client initializes the connection.
+3. Client requests available tools using `tools/list`.
+4. Server returns tool names, descriptions and input schemas.
+5. AI receives the tool definitions along with the user request.
+6. AI decides which tool to call.
+7. Client sends `tools/call` with tool name and arguments.
+8. Server validates and executes the function.
+9. Server returns results.
+10. AI generates the final response.
+
+### 8. Example
+
+User request: **"Get me the 5 best products by sales."**
+
+| Component | Action |
+|---|---|
+| AI Model | Selects `get_top_products` |
+| MCP Client | Sends `tools/call` with `limit=5` |
+| MCP Server | Executes the requested function |
+| Database | Returns product sales data |
+| AI Model | Summarizes the results for the user |
+
+### 9. Key Takeaways
+
+- Host = entire AI application.
+- Client = communication component inside the Host.
+- Server = exposes capabilities.
+- Tools = actions.
+- Resources = information.
+- Prompts = reusable templates.
+- MCP uses JSON-RPC 2.0 message structures.
+- AI selects tools; Client communicates; Server executes.
