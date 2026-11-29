@@ -1,0 +1,89 @@
+# WEEK 09 — Model Context Protocol (MCP)
+## DAY 57 — Introduction to MCP
+
+### 🎯 Objective
+Understand what MCP is, why it exists, how AI applications connect to external tools, and how MCP differs from traditional API integrations.
+
+### 1. What is MCP?
+**Model Context Protocol (MCP)** is an open standard that allows AI applications to connect to external tools, data sources, and services through a common protocol.
+
+It makes integrations reusable across compatible AI applications instead of building every connection from scratch.
+
+### 2. Why MCP?
+Traditional AI applications require custom integrations for different tools and services.
+
+MCP helps solve:
+- Repeated integration code
+- Different tool communication formats
+- Difficult integration reuse
+- Limited access to external tools and data
+
+### 3. MCP Architecture
+
+    ┌──────────────────────────────┐
+    │       AI APPLICATION         │
+    │        (MCP Host)           │
+    └──────────────┬───────────────┘
+                   │
+    ┌──────────────▼───────────────┐
+    │         MCP CLIENT           │
+    │  Connection & Communication  │
+    └──────────────┬───────────────┘
+                   │
+             MCP PROTOCOL
+                   │
+    ┌──────────────▼───────────────┐
+    │         MCP SERVER           │
+    │  Tools • Resources • Prompts │
+    └──────────────┬───────────────┘
+                   │
+          ┌────────┼────────┐
+          ▼        ▼        ▼
+       Database  Python   External
+                  Tools     APIs
+
+### 4. Core Components
+
+| Component | Responsibility |
+|---|---|
+| MCP Host | AI application where the user interacts with the model |
+| MCP Client | Connects to MCP servers and communicates with them |
+| MCP Protocol | Standard communication rules |
+| MCP Server | Exposes capabilities to AI applications |
+| External Systems | Databases, APIs, files and other services |
+
+### 5. MCP Server Capabilities
+
+- **Tools:** Actions the AI can invoke, such as querying a database.
+- **Resources:** Information the application can access, such as files or data.
+- **Prompts:** Reusable prompt templates for specific tasks.
+
+### 6. MCP Workflow
+
+1. User sends a request to the AI.
+2. AI application discovers available MCP tools.
+3. Model selects a relevant tool.
+4. MCP client sends the tool request to the MCP server.
+5. Server executes the function and accesses external data.
+6. Results are returned to the AI.
+7. AI generates the final response.
+
+### 7. MCP vs Traditional API Integration
+
+| Traditional Integration | MCP |
+|---|---|
+| Custom integration logic | Standardized communication |
+| Application-specific connections | Reusable across compatible clients |
+| Developers manually integrate endpoints | Tools can be discovered by AI applications |
+| Application directly calls services | AI applications can use MCP servers |
+
+**MCP does not replace APIs.** MCP servers can use REST APIs internally to perform their operations.
+
+### 8. Key Takeaways
+
+- MCP stands for Model Context Protocol.
+- It standardizes how AI applications connect to external capabilities.
+- MCP follows a client-server architecture.
+- Servers can expose tools, resources and prompts.
+- AI models decide which tools are relevant; MCP provides the communication standard.
+- MCP and APIs work together rather than replacing each other.
