@@ -1,10 +1,10 @@
 import sqlite3
+from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("Company Database MCP Server")
 
-DB_PATH = "company.db"
-
+DB_PATH = Path(__file__).resolve().parent / "company.db"
 
 @mcp.tool()
 def list_tables() -> list[str]:
